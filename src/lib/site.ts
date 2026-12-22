@@ -21,7 +21,6 @@ export const SITE = {
   marketplaces: [
     { name: "OLX", url: "https://www.olx.com.br/perfil/mcar-veiculos-3db64f60" },
     { name: "Mobiauto", url: "https://www.mobiauto.com.br/comprar/estoque/m-car-veiculos-23370" },
-    { name: "iCarros", url: "https://www.icarros.com.br/ache/estoque.jsp?id=2628223" },
   ],
 } as const
 
