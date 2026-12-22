@@ -10,7 +10,7 @@ interface VehicleTypeSelectorProps {
 export default function VehicleTypeSelector({ onSelect, onClose }: VehicleTypeSelectorProps) {
     return (
         <div className="admin-form-overlay">
-            <div className="admin-form-container" style={{ maxWidth: "500px" }}>
+            <div className="admin-form-container" style={{ maxWidth: "32rem", marginTop: "10vh" }}>
                 <div className="admin-form-header">
                     <h2>Escolha o Tipo de Veículo</h2>
                     <button onClick={onClose} className="admin-form-close">

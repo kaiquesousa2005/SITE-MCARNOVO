@@ -1,117 +1,137 @@
 "use client"
 
 import type React from "react"
-
-import { useState, useEffect } from "react"
-import { useAuth } from "@/hooks/useAuth"
+import { useEffect, useState } from "react"
+import Image from "next/image"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Car, Eye, EyeOff } from "lucide-react"
+import { ArrowLeft, Eye, EyeOff, Loader2, Lock } from "lucide-react"
+import { useAuth } from "@/hooks/useAuth"
+
+const inputClass =
+  "h-12 w-full rounded-lg border border-input bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
-
   const { login, user } = useAuth()
   const router = useRouter()
 
   useEffect(() => {
-    if (user) {
-      router.push("/admin")
-    }
+    if (user) router.replace("/admin")
   }, [user, router])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setLoading(true)
+    setSubmitting(true)
     setError("")
-
-    try {
-      await login(email, password)
-      // Navigation will happen automatically via useEffect when user state updates
-    } catch (err) {
-      console.error("Login error:", err)
-      setError("Email ou senha incorretos")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  if (user) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
-        <div className="text-center">
-          <Car className="h-12 w-12 text-blue-600 mx-auto mb-4 animate-spin" />
-          <p className="text-gray-600">Redirecionando...</p>
-        </div>
-      </div>
-    )
+    const result = await login(email, password)
+    if (!result.success) setError("E-mail ou senha incorretos. Tente novamente.")
+    setSubmitting(false)
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
-        <div className="text-center mb-8">
-          <div className="flex justify-center items-center gap-2 mb-4">
-            <Car className="h-10 w-10 text-blue-600" />
-            <h1 className="text-2xl font-bold text-gray-900">MCar Veículos</h1>
-          </div>
-          <p className="text-gray-600">Faça login para acessar o painel administrativo</p>
+    <main className="grid min-h-screen lg:grid-cols-2">
+      <div className="relative hidden lg:block">
+        <Image
+          src="/images/escritorio-mcar.jpg"
+          alt="Escritório da MCAR Veículos com logo iluminado"
+          fill
+          sizes="50vw"
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-foreground/60" />
+        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-12 text-background">
+          <p className="text-sm font-semibold uppercase tracking-widest text-background/70">Área restrita</p>
+          <p className="max-w-md text-balance font-display text-4xl font-black uppercase italic leading-tight">
+            Gerencie o estoque da MCAR em poucos cliques.
+          </p>
         </div>
+      </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="seu@email.com"
-            />
-          </div>
+      <div className="flex flex-col justify-center bg-background px-6 py-12">
+        <div className="mx-auto flex w-full max-w-sm flex-col gap-8">
+          <Link href="/" className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Voltar ao site
+          </Link>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
-              Senha
-            </label>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                id="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-12"
-                placeholder="Sua senha"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700"
-              >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
+          <div className="flex flex-col gap-4">
+            <Image src="/images/logo-mcar.png" alt="MCAR Veículos" width={64} height={64} className="h-16 w-16" />
+            <div>
+              <h1 className="font-display text-3xl font-black uppercase italic">Painel administrativo</h1>
+              <p className="mt-1 text-sm text-muted-foreground">Entre com sua conta para gerenciar os veículos.</p>
             </div>
           </div>
 
-          {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">{error}</div>}
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="email" className="text-sm font-semibold">
+                E-mail
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className={inputClass}
+                placeholder="seu@email.com"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            {loading ? "Entrando..." : "Entrar"}
-          </button>
-        </form>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="password" className="text-sm font-semibold">
+                Senha
+              </label>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className={`${inputClass} pr-12`}
+                  placeholder="Sua senha"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+                  aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
+              </div>
+            </div>
+
+            {error && (
+              <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting || !!user}
+              className="flex h-12 items-center justify-center gap-2 rounded-lg bg-primary font-semibold text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting || user ? (
+                <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Lock className="h-4 w-4" aria-hidden="true" />
+              )}
+              {user ? "Redirecionando..." : submitting ? "Entrando..." : "Entrar"}
+            </button>
+          </form>
+        </div>
       </div>
-    </div>
+    </main>
   )
 }

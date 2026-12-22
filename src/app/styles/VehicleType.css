@@ -1,48 +1,47 @@
-        .vehicle-type-selector {
-          padding: 2rem;
-        }
+.vehicle-type-selector {
+  max-width: 32rem;
+}
 
-        .vehicle-type-options {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1.5rem;
-        }
+.vehicle-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.5rem;
+}
 
-        .vehicle-type-option {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          padding: 2rem 1.5rem;
-          border: 2px solid #e5e7eb;
-          border-radius: 12px;
-          background: white;
-          cursor: pointer;
-          transition: all 0.2s ease;
-          text-align: center;
-        }
+.vehicle-type-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.875rem;
+  background: hsl(var(--card));
+  padding: 2rem 1rem;
+  text-align: center;
+  color: hsl(var(--foreground));
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
 
-        .vehicle-type-option:hover {
-          border-color: #3b82f6;
-          background: #f8fafc;
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
+.vehicle-type-option svg {
+  color: hsl(var(--primary));
+}
 
-        .vehicle-type-option h3 {
-          margin: 1rem 0 0.5rem 0;
-          font-size: 1.25rem;
-          font-weight: 600;
-          color: #1f2937;
-        }
+.vehicle-type-option h3 {
+  font-family: var(--font-archivo), var(--font-inter), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+}
 
-        .vehicle-type-option p {
-          margin: 0;
-          color: #6b7280;
-          font-size: 0.875rem;
-        }
+.vehicle-type-option p {
+  font-size: 0.875rem;
+  color: hsl(var(--muted-foreground));
+}
 
-        @media (max-width: 640px) {
-          .vehicle-type-options {
-            grid-template-columns: 1fr;
-          }
-        }
+.vehicle-type-option:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--secondary));
+  transform: translateY(-2px);
+}

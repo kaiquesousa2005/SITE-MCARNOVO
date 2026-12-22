@@ -3,16 +3,13 @@ import { cn } from "@/lib/utils"
 
 export default function BrandLogo({ className, size = 48 }: { className?: string; size?: number }) {
   return (
-    <span
-      className={cn("relative block shrink-0 overflow-hidden rounded-full bg-primary", className)}
-      style={{ width: size, height: size }}
-    >
+    <span className={cn("relative block shrink-0", className)} style={{ width: size, height: size }}>
       <Image
-        src="/images/logo-mcar-circulo.jpg"
+        src="/images/logo-mcar.png"
         alt="MCAR Veículos"
         fill
         sizes={`${size * 2}px`}
-        className="scale-[1.27] object-cover"
+        className="scale-[1.24] object-contain"
         priority
       />
     </span>

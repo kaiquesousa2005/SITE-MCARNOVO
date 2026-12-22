@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description:
     "Há mais de 20 anos vendendo carros e motos seminovos revisados em Fortaleza. Estoque atualizado, filtros completos, financiamento facilitado e aceitamos seu usado na troca.",
   keywords: ["carros seminovos", "seminovos Fortaleza", "financiamento de veículos", "MCAR Veículos", "motos seminovas"],
-  icons: { icon: "/images/logo-mcar-circulo.jpg" },
+  icons: { icon: "/images/logo-mcar.png" },
   openGraph: {
     title: "MCAR Veículos | Seminovos em Fortaleza",
     description: "Carros e motos seminovos revisados, com financiamento facilitado e atendimento de quem está há mais de 20 anos no mercado.",
