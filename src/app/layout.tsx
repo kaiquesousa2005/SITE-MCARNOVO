@@ -1,16 +1,35 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from "next"
+import { Archivo, Inter } from "next/font/google"
 import CookieBanner from "@/components/CookieBanner"
+import WhatsAppFloat from "@/components/site/whatsapp-float"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" })
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap", weight: ["600", "700", "800", "900"], style: ["normal", "italic"] })
 
 export const metadata: Metadata = {
-  title: "MCar Veículos",
+  title: {
+    default: "MCAR Veículos | Seminovos em Fortaleza com financiamento facilitado",
+    template: "%s | MCAR Veículos",
+  },
   description:
-    "Qualidade e confiança em cada veículo. Mais de 20 anos no mercado oferecendo os melhores carros seminovos com financiamento facilitado.",
-  keywords: "carros seminovos, veículos, financiamento, Fortaleza, MCar",
+    "Há mais de 20 anos vendendo carros e motos seminovos revisados em Fortaleza. Estoque atualizado, filtros completos, financiamento facilitado e aceitamos seu usado na troca.",
+  keywords: ["carros seminovos", "seminovos Fortaleza", "financiamento de veículos", "MCAR Veículos", "motos seminovas"],
+  icons: { icon: "/images/logo-mcar.png" },
+  openGraph: {
+    title: "MCAR Veículos | Seminovos em Fortaleza",
+    description: "Carros e motos seminovos revisados, com financiamento facilitado e atendimento de quem está há mais de 20 anos no mercado.",
+    images: ["/images/fachada-mcar.jpg"],
+    locale: "pt_BR",
+    type: "website",
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#1238d4",
+  width: "device-width",
+  initialScale: 1,
 }
 
 export default function RootLayout({
@@ -19,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${inter.variable} ${archivo.variable} bg-background`}>
       <head>
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17819096493" />
@@ -52,7 +71,6 @@ export default function RootLayout({
           }}
         />
         <noscript>
-
           <div
             style={{
               position: "absolute",
@@ -67,8 +85,9 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body className={inter.className}>
+      <body className="font-sans">
         <div className="relative">{children}</div>
+        <WhatsAppFloat />
         <CookieBanner />
       </body>
     </html>
